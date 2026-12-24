@@ -1,15 +1,3 @@
-name: WATU RECOVERY APK
-
-on:
-push:
-branches:
-- main
-workflow_dispatch:
-
-jobs:
-build:
-runs-on: ubuntu-latest
-
 steps:
   - name: Télécharger le projet
     uses: actions/checkout@v4
