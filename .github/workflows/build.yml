@@ -1,4 +1,4 @@
-name: ANDROID WIPER LAB APK
+name: WATU RECOVERY APK
 
 on:
   push:
@@ -22,13 +22,16 @@ jobs:
       - name: Installer Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Accepter les licences Android
+        run: yes | sdkmanager --licenses
+
+      - name: Installer Android 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
       - name: Installer Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
-      - name: Installer Android 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Compiler APK
         run: gradle assembleDebug
@@ -36,5 +39,5 @@ jobs:
       - name: Publier APK
         uses: actions/upload-artifact@v4
         with:
-          name: ANDROID-WIPER-LAB-APK
+          name: WATU-RECOVERY-APK
           path: app/build/outputs/apk/debug/app-debug.apk
