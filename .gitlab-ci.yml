@@ -1,0 +1,25 @@
+image: ghcr.io/cirruslabs/android-sdk:35
+
+stages:
+  - build
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+build_android_apk:
+  stage: build
+
+  before_script:
+    - chmod +x gradlew
+    - java -version
+    - ./gradlew --version
+
+  script:
+    - ./gradlew --no-daemon clean assembleDebug
+
+  artifacts:
+    when: on_success
+    name: "WATU-RECOVERY-APK"
+    paths:
+      - app/build/outputs/apk/debug/app-debug.apk
+    expire_in: 30 days
